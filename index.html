@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Automation - Form Filler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Web Automation</h1>
+      <p class="subtitle">Form Filler Otomatis</p>
+    </header>
+
+    <div class="main-layout">
+      <div class="config-panel">
+        <div class="section">
+          <label for="targetUrl">URL Target</label>
+          <input type="url" id="targetUrl" placeholder="https://example.com/form" value="https://www.google.com">
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>Field Configuration</h3>
+            <button id="addFieldBtn" class="btn btn-sm btn-primary">+ Tambah Field</button>
+          </div>
+          <div id="fieldsContainer"></div>
+        </div>
+
+        <div class="section">
+          <label class="checkbox-label">
+            <input type="checkbox" id="takeScreenshot">
+            Ambil Screenshot
+          </label>
+        </div>
+
+        <button id="runBtn" class="btn btn-run">
+          <span class="btn-icon">&#9654;</span> Jalankan Automation
+        </button>
+      </div>
+
+      <div class="result-panel">
+        <div class="section-header">
+          <h3>Log Output</h3>
+          <div class="result-actions">
+            <button id="clearLogBtn" class="btn btn-sm btn-secondary">Clear</button>
+          </div>
+        </div>
+        <div id="logContainer">
+          <div class="log-empty">Belum ada log. Konfigurasi dan jalankan automation.</div>
+        </div>
+
+        <div id="screenshotContainer" class="hidden">
+          <h3>Screenshot</h3>
+          <img id="screenshotImg" alt="Screenshot">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="fieldModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Field</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="fieldSelector">CSS Selector</label>
+        <input type="text" id="fieldSelector" placeholder="#email, .nama, input[name='phone']">
+
+        <label for="fieldValue">Value</label>
+        <input type="text" id="fieldValue" placeholder="Nilai yang akan diisi">
+
+        <label for="fieldType">Type</label>
+        <select id="fieldType">
+          <option value="fill">Fill (isi teks)</option>
+          <option value="select">Select (pilih option)</option>
+          <option value="click">Click (klik)</option>
+          <option value="wait">Wait (tunggu)</option>
+          <option value="upload">Upload (file)</option>
+        </select>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="fieldRequired">
+          Required
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCancel">Batal</button>
+        <button class="btn btn-primary" id="modalSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
